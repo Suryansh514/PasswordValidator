@@ -16,20 +16,28 @@ public class PasswordValidator {
      * @param args the command line arguments
      */
     public static void main(String[] args) {
-         Scanner input = new Scanner(System.in);
+        Scanner input = new Scanner(System.in);
+        String password;
+        boolean valid = false;
 
-        System.out.print("Enter a password to validate: ");
-        String password = input.nextLine();
+        // Loop until a valid password is entered
+        do {
+            System.out.print("Enter a password to validate: ");
+            password = input.nextLine();
 
-        boolean valid = PasswordValidator.isValid(password);
+            valid = Validation.isValid(password);
+            if (!valid) {
+                System.out.println("Password is NOT valid! It must be at least 8 characters long, contain an uppercase letter, and include a special character.");
+            }
 
-        if (valid) {
-            System.out.println("Password is valid!");
-        } else {
-            System.out.println("Password is NOT valid!");
-        }
+        } while (!valid);
 
+        System.out.println("Password is valid!");
         input.close();
     }
+
+    private static boolean isValid(String password) {
+        throw new UnsupportedOperationException("Not supported yet."); 
     }
+}
 
